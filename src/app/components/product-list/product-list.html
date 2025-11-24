@@ -1,0 +1,14 @@
+<div class="product-list">
+  <h3>Lista de productos</h3>
+
+  <div *ngIf="products.length === 0">
+    <p>No hay productos.</p>
+  </div>
+
+  <ul *ngIf="products.length > 0">
+    <li *ngFor="let p of products; trackBy: trackById">
+      <strong>{{ p.name }}</strong> - ${{ p.price }}
+      <button (click)="onDelete(p.id)">❌</button>
+    </li>
+  </ul>
+</div>

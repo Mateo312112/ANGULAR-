@@ -1,0 +1,20 @@
+<div class="product-form">
+  <h3>Agregar producto</h3>
+
+  <input
+    type="text"
+    placeholder="Nombre del producto"
+    [(ngModel)]="name"
+    (keyup.enter)="addProduct()"
+  />
+
+  <input
+    type="number"
+    placeholder="Precio"
+    [(ngModel)]="price"
+    (keyup.enter)="addProduct()"
+    min="0"
+  />
+
+  <button (click)="addProduct()" [disabled]="!name || price === null || price <= 0">Agregar</button>
+</div>
